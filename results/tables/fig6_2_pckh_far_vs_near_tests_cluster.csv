@@ -1,0 +1,17 @@
+contrast,group,pair,n_pairs,median_diff_near_minus_far,ci_lo,ci_hi,wilcoxon_stat,wilcoxon_p,seeds_agree_on_sign
+near_vs_far,yolov8m,ALL,18,0.024050,0.005500,0.036800,0.0000,7.62939e-06,
+near_vs_far,yolo26m,ALL,18,0.014000,0.004150,0.027700,0.0000,0.00019575,
+v8_vs_v26,far,ALL,18,0.002750,-0.003050,0.006800,63.0000,0.327087,
+v8_vs_v26,near,ALL,18,-0.004200,-0.004700,-0.002700,0.0000,7.62939e-06,
+near_vs_far,yolov8m,ForeFoot,3,0.014300,,,,,True
+near_vs_far,yolo26m,ForeFoot,3,0.007933,,,,,True
+near_vs_far,yolov8m,ForeFetlock,3,0.005000,,,,,True
+near_vs_far,yolo26m,ForeFetlock,3,0.002233,,,,,True
+near_vs_far,yolov8m,ForeKnee,3,0.002700,,,,,True
+near_vs_far,yolo26m,ForeKnee,3,0.003933,,,,,True
+near_vs_far,yolov8m,HindHoof,3,0.043367,,,,,True
+near_vs_far,yolo26m,HindHoof,3,0.029567,,,,,True
+near_vs_far,yolov8m,HindFetlock,3,0.034567,,,,,True
+near_vs_far,yolo26m,HindFetlock,3,0.023500,,,,,True
+near_vs_far,yolov8m,HindHock,3,0.037200,,,,,True
+near_vs_far,yolo26m,HindHock,3,0.030467,,,,,True

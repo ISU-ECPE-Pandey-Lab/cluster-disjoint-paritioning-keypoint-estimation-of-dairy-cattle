@@ -1,0 +1,19 @@
+protocol,direction,query_partition,target_partition,n_query,mean,p95,min,max
+Random Split,train->val,train,val,49842,0.9703,0.9962,0.8208,1.0
+Random Split,val->train,val,train,12538,0.9855,0.9991,0.883,1.0
+Random Split,train->test,train,test,49842,0.8508,0.9054,0.5173,0.9584
+Random Split,test->train,test,train,9954,0.8251,0.9354,0.3131,0.9584
+Random Split,val->test,val,test,12538,0.852,0.9055,0.5219,0.9633
+Random Split,test->val,test,val,9954,0.8192,0.9268,0.307,0.9633
+Session-Disjoint,train->val,train,val,56454,0.8693,0.9292,0.5531,1.0
+Session-Disjoint,val->train,val,train,5926,0.9428,1.0,0.7606,1.0
+Session-Disjoint,train->test,train,test,56454,0.8541,0.9059,0.5173,0.9633
+Session-Disjoint,test->train,test,train,9954,0.8254,0.9356,0.3131,0.9633
+Session-Disjoint,val->test,val,test,5926,0.8219,0.8989,0.5397,0.9282
+Session-Disjoint,test->val,test,val,9954,0.791,0.9045,0.2838,0.9282
+Cluster-Disjoint,train->val,train,val,52489,0.8398,0.8864,0.5531,0.914
+Cluster-Disjoint,val->train,val,train,9891,0.7956,0.8856,0.4847,0.914
+Cluster-Disjoint,train->test,train,test,52489,0.8643,0.9071,0.549,0.9633
+Cluster-Disjoint,test->train,test,train,9954,0.825,0.9356,0.3131,0.9633
+Cluster-Disjoint,val->test,val,test,9891,0.7805,0.8604,0.5173,0.8952
+Cluster-Disjoint,test->val,test,val,9954,0.7553,0.8635,0.2809,0.8952

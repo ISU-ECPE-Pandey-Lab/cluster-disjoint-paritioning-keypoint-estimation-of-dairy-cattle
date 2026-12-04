@@ -1,0 +1,10 @@
+# Data, checkpoints and intermediate outputs live outside version control.
+datasets/
+runs/
+work/
+data/ovd/
+*.pt
+__pycache__/
+*.egg-info/
+.venv/
+build/

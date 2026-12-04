@@ -1,0 +1,34 @@
+# Ultralytics dataset config: session-disjoint split
+# 'path' and any .txt list are resolved at run time by cowpose.paths.data_yaml(),
+# which points them at $COWPOSE_DATA ($COWPOSE_EXTERNAL for the test set).
+# No flip_idx, as in training: Ultralytics then disables horizontal flips.
+path: cow_pose
+train: train_cross_session.txt
+val: val_cross_session.txt
+
+nc: 1
+names: ['cow']
+
+kpt_shape: [20, 3]  # 20 keypoints, (x, y, visibility)
+
+# Keypoint index -> name
+# 0: Nose
+# 1: Eye
+# 2: FarForeFoot
+# 3: FarForeFetlock
+# 4: FarForeKnee
+# 5: NearForeFoot
+# 6: NearForeFetlock
+# 7: NearForeKnee
+# 8: Withers
+# 9: Back
+# 10: TuberCoxae
+# 11: Tailhead
+# 12: FarHindHoof
+# 13: FarHindFetlock
+# 14: FarHindHock
+# 15: NearHindHoof
+# 16: NearHindFetlock
+# 17: NearHindHock
+# 18: Hipjoint
+# 19: Ischium
