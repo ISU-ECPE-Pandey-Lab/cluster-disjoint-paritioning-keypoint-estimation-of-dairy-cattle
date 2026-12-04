@@ -14,6 +14,44 @@ Biosystems Engineering Department, Iowa State University, Ames, IA, USA.
 Corresponding authors: Mason Inman (mjinman@iastate.edu) and Santosh Pandey
 (pandey@iastate.edu).
 
+## Citation
+
+If you use this code or the dataset, please cite the paper:
+
+```bibtex
+@misc{inman2026cowpose,
+  title  = {Generalizable and trackable keypoint estimation for dairy cattle:
+            Handling information leakage and dense occlusions in continuous
+            videos},
+  author = {Inman, Mason and Sukitjakamin, Penny and Beh, Maegan Jia Yin and
+            Naik, Bhoomika and Pandey, Santosh},
+  year   = {2026},
+  note   = {Manuscript under review}
+}
+```
+
+and the dataset:
+
+```bibtex
+@misc{inman2026cowposedata,
+  title     = {Cow keypoints (public subset)},
+  author    = {Inman, Mason and Sukitjakamin, Penny and Beh, Maegan Jia Yin and
+               Naik, Bhoomika and Pandey, Santosh},
+  year      = {2026},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.24689964}
+}
+```
+
+## Data availability
+
+Part of the dataset is proprietary: footage recorded on commercial farms is
+owned by those farms and cannot be shared. The authors have made the data
+they have the rights to publish available at
+https://doi.org/10.5281/zenodo.24689964.
+
+## Overview
+
 We train 20-keypoint pose models (YOLOv8m-pose and YOLO26m-pose) on side-view
 videos of walking dairy cows and compare three ways to split the frames into
 training and validation sets:
@@ -161,35 +199,6 @@ bash scripts/pipeline.sh figures --with-data   # also Figs. 6-8 (need the images
 Figs. 9-14 need only the CSVs shipped in `results/`, so they can be drawn
 without any images or GPU. The mapping from paper figure to module is in
 [figures/README.md](figures/README.md).
-
-## Citation
-
-If you use this code or the dataset, please cite the paper:
-
-```bibtex
-@misc{inman2026cowpose,
-  title  = {Generalizable and trackable keypoint estimation for dairy cattle:
-            Handling information leakage and dense occlusions in continuous
-            videos},
-  author = {Inman, Mason and Sukitjakamin, Penny and Beh, Maegan Jia Yin and
-            Naik, Bhoomika and Pandey, Santosh},
-  year   = {2026},
-  note   = {Manuscript under review}
-}
-```
-
-and the dataset:
-
-```bibtex
-@misc{inman2026cowposedata,
-  title     = {Cow keypoints (public subset)},
-  author    = {Inman, Mason and Sukitjakamin, Penny and Beh, Maegan Jia Yin and
-               Naik, Bhoomika and Pandey, Santosh},
-  year      = {2026},
-  publisher = {Zenodo},
-  doi       = {10.5281/zenodo.24689964}
-}
-```
 
 ## License
 
