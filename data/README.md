@@ -13,7 +13,7 @@ for:
   results can be reproduced exactly.
 
 ```bash
-python data/download_dataset.py     # downloads, checks sha256, unpacks
+python data/download_dataset.py     # downloads and unpacks
 export COWPOSE_DATA=datasets/cow_keypoints_public/cow_pose
 export COWPOSE_EXTERNAL=datasets/cow_keypoints_public/cow_pose_external_test
 ```
@@ -25,6 +25,8 @@ paper's models cannot be retrained from the public subset alone. Results can
 be checked against the per-run metrics in `../results/`, and the figures can
 be regenerated from those metrics (see `../figures/README.md`).
 
+The zip holds only the image and label folders. Its README
+(`public_dataset_README.md`) is published next to it on Zenodo.
 `build_public_dataset.py` is the script that built the zip from our cleaned
 datasets; it copies only sources marked `planned` below.
 

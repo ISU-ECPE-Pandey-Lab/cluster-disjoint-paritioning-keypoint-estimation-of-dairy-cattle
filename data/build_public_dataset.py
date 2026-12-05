@@ -9,8 +9,9 @@ Output:
   <out-dir>/cow_keypoints_public/
     cow_pose/{train,val}/          released train/val frames (random split)
     cow_pose_external_test/test/   released external-test frames
-    README.md  sources.csv  frames.csv  SHA256SUMS
-  <out-dir>/cow_keypoints_public.zip (+ .sha256)
+  <out-dir>/cow_keypoints_public.zip
+
+The dataset README that goes next to the zip is public_dataset_README.md.
 
 Typical usage example:
 
@@ -19,7 +20,7 @@ Typical usage example:
 
 import argparse
 import csv
-import hashlib
+import filecmp
 import pathlib
 import shutil
 import socket
@@ -31,18 +32,7 @@ from cowpose import paths  # pylint: disable=wrong-import-position
 
 HERE = pathlib.Path(__file__).resolve().parent
 SOURCES_CSV = HERE / "planned_sources.csv"
-README_TEMPLATE = HERE / "public_dataset_README.md"
-FRAME_SOURCES = paths.SPLITS / "frame_sources.csv"
 NAME = "cow_keypoints_public"
-
-
-def sha256(path: pathlib.Path) -> str:
-    """Returns the hex SHA-256 of a file."""
-    digest = hashlib.sha256()
-    with path.open("rb") as f:
-        for block in iter(lambda: f.read(1 << 20), b""):
-            digest.update(block)
-    return digest.hexdigest()
 
 
 def task_of(basename: str) -> str:
@@ -62,9 +52,7 @@ def released_sources() -> tuple[list[dict], dict[str, dict]]:
 
 def collect_frames(by_task: dict[str, dict], data_root: pathlib.Path,
                    external_root: pathlib.Path) -> list[dict]:
-    """Lists every released image with its source folder and split labels."""
-    partitions = {r["basename"]: r
-                  for r in csv.DictReader(FRAME_SOURCES.open())}
+    """Lists every released image with its destination in the zip."""
     frames = []
     for root, folders, out in ((data_root, ("train", "val"), "cow_pose"),
                                (external_root, ("test",),
@@ -76,15 +64,10 @@ def collect_frames(by_task: dict[str, dict], data_root: pathlib.Path,
                     sys.exit(f"{image.name}: task not in {SOURCES_CSV.name}")
                 if row["release"] != "planned":
                     continue
-                part = partitions.get(image.name, {})
                 frames.append({
                     "image": image,
                     "dest": f"{out}/{folder}/{image.name}",
                     "source_key": row["source_key"],
-                    "set": row["set"],
-                    "split_random": part.get("split_random", ""),
-                    "split_session": part.get("split_session", ""),
-                    "split_cluster": part.get("split_cluster", ""),
                 })
     return frames
 
@@ -102,17 +85,6 @@ def check_counts(frames: list[dict], released: list[dict]) -> None:
                  + "\n".join(map(str, bad)))
 
 
-def fill_readme(released: list[dict], frames: list[dict]) -> str:
-    """Returns the dataset README with the counts filled in."""
-    def count(rows, key, value):
-        return str(sum(1 for r in rows if r[key] == value))
-    return (README_TEMPLATE.read_text()
-            .replace("N_ISU_SOURCES", count(released, "origin", "isu_dairy"))
-            .replace("N_ISU_FRAMES", count(frames, "set", "train_val"))
-            .replace("N_OVD_SOURCES", count(released, "set", "test_ovd"))
-            .replace("N_OVD_FRAMES", count(frames, "set", "test_ovd")))
-
-
 def build(out_dir: pathlib.Path, data_root: pathlib.Path,
           external_root: pathlib.Path) -> pathlib.Path:
     """Copies, verifies and zips the release; returns the zip path."""
@@ -123,35 +95,17 @@ def build(out_dir: pathlib.Path, data_root: pathlib.Path,
     root = out_dir / NAME
     if root.exists():
         sys.exit(f"{root} exists; remove it first.")
-    sums = {}
     for f in frames:
         label = f["image"].with_suffix(".txt")
         if not label.is_file():
             sys.exit(f"Missing label: {label}")
         for src in (f["image"], label):
-            rel = str(pathlib.PurePosixPath(f["dest"]).with_suffix(src.suffix))
-            dest = root / rel
+            dest = root / pathlib.PurePosixPath(f["dest"]).with_suffix(
+                src.suffix)
             dest.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(src, dest)
-            sums[rel] = sha256(dest)
-            if sums[rel] != sha256(src):
+            if not filecmp.cmp(src, dest, shallow=False):
                 sys.exit(f"Copy differs from source: {src}")
-
-    (root / "README.md").write_text(fill_readme(released, frames))
-    with (root / "sources.csv").open("w", newline="") as fh:
-        writer = csv.DictWriter(fh, fieldnames=list(released[0]))
-        writer.writeheader()
-        writer.writerows(released)
-    with (root / "frames.csv").open("w", newline="") as fh:
-        fields = ["dest", "source_key", "set", "split_random",
-                  "split_session", "split_cluster"]
-        writer = csv.DictWriter(fh, fieldnames=fields, extrasaction="ignore")
-        writer.writeheader()
-        writer.writerows(frames)
-    for meta in ("README.md", "sources.csv", "frames.csv"):
-        sums[meta] = sha256(root / meta)
-    (root / "SHA256SUMS").write_text(
-        "".join(f"{h}  {p}\n" for p, h in sorted(sums.items())))
 
     archive = out_dir / f"{NAME}.zip"
     with zipfile.ZipFile(archive, "w") as zf:
@@ -161,11 +115,8 @@ def build(out_dir: pathlib.Path, data_root: pathlib.Path,
                         else zipfile.ZIP_DEFLATED)
                 zf.write(path, f"{NAME}/{path.relative_to(root)}",
                          compress_type=kind)
-    digest = sha256(archive)
-    archive.with_name(archive.name + ".sha256").write_text(
-        f"{digest}  {archive.name}\n")
     print(f"{len(frames)} images from {len(released)} sources")
-    print(f"{socket.gethostname()}:{archive}  sha256 {digest}")
+    print(f"{socket.gethostname()}:{archive}")
     return archive
 
 

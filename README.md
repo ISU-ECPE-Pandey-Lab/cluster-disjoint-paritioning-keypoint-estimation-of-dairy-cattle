@@ -1,11 +1,11 @@
-# Generalizable and trackable keypoint estimation for dairy cattle
+# Evaluation of dairy cattle keypoint estimation under occlusion
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24689964.svg)](https://doi.org/10.5281/zenodo.24689964)
 
 Code for the paper:
 
-> **Generalizable and trackable keypoint estimation for dairy cattle: Handling
-> information leakage and dense occlusions in continuous videos.**
+> **Evaluation of dairy cattle keypoint estimation under occlusion using data
+> partitions designed to reduce leakage.**
 > Mason Inman, Penny Sukitjakamin, Maegan Jia Yin Beh, Bhoomika Naik,
 > Santosh Pandey. Manuscript under review, 2026.
 
@@ -20,9 +20,8 @@ If you use this code or the dataset, please cite the paper:
 
 ```bibtex
 @misc{inman2026cowpose,
-  title  = {Generalizable and trackable keypoint estimation for dairy cattle:
-            Handling information leakage and dense occlusions in continuous
-            videos},
+  title  = {Evaluation of dairy cattle keypoint estimation under occlusion
+            using data partitions designed to reduce leakage},
   author = {Inman, Mason and Sukitjakamin, Penny and Beh, Maegan Jia Yin and
             Naik, Bhoomika and Pandey, Santosh},
   year   = {2026},
@@ -96,6 +95,11 @@ git clone https://github.com/ISU-ECPE-Pandey-Lab/Handling-information-leakage-an
 python -m venv .venv && source .venv/bin/activate
 pip install -e .
 ```
+
+The DINOv3 model used for scene clustering and the SOI (steps 3 and 7) is
+gated on Hugging Face. Request access at
+https://huggingface.co/facebook/dinov3-vitb16-pretrain-lvd1689m, then run
+`hf auth login` once. The other steps do not need it.
 
 Run every command from the repository root. Modules are run as
 `python -m cowpose.<package>.<module>`.
